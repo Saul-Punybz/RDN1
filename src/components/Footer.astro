@@ -1,0 +1,27 @@
+---
+import { contact, type Lang } from "../data/content";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const help = lang === "es" ? "Como podemos ayudarte?" : "How can we help you?";
+const cta = lang === "es" ? "Habla con nuestro equipo" : "Talk to our team";
+const contactPath = lang === "es" ? "/contacto" : "/en/contact";
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <p class="eyebrow">{help}</p>
+      <h2>{cta}</h2>
+      <a class="btn btn-secondary" href={contactPath}>{lang === "es" ? "Contactar" : "Contact"}</a>
+    </div>
+    <div>
+      <p><strong>Email:</strong> {contact.emailServices}</p>
+      <p><strong>HR:</strong> {contact.emailHr}</p>
+      <p><strong>Tel:</strong> {contact.phones.join(" | ")}</p>
+    </div>
+  </div>
+</footer>

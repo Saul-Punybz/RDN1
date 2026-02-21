@@ -1,0 +1,30 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { services } from "../data/content";
+
+const lang = "es" as const;
+---
+
+<SiteLayout lang={lang} title="Servicios | Reciclaje del Norte" description="Servicios de reciclaje, decomiso, logistica y outsourcing.">
+  <Header lang={lang} />
+  <main class="container section">
+    <p class="eyebrow">Servicios</p>
+    <h1>Portafolio de servicios RDN</h1>
+    <div class="card-grid" style="margin-top:1rem;">
+      {services.es.map((service) => (
+        <article class="card">
+          <h3>{service.title}</h3>
+          <p>{service.body}</p>
+          <ul>
+            {service.bullets.map((bullet) => (
+              <li>{bullet}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </main>
+  <Footer lang={lang} />
+</SiteLayout>

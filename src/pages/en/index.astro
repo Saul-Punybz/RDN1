@@ -1,0 +1,86 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import { hero, stats, services, facilities, posts } from "../../data/content";
+
+const lang = "en" as const;
+---
+
+<SiteLayout
+  lang={lang}
+  title="Reciclaje del Norte | Website Redesign"
+  description="Renewed Reciclaje del Norte website focused on services, measurable impact, and lead generation."
+>
+  <Header lang={lang} />
+
+  <main>
+    <section class="hero container">
+      <div class="hero-grid">
+        <article class="panel feature">
+          <p class="eyebrow">{hero.en.eyebrow}</p>
+          <h1>{hero.en.title}</h1>
+          <p>{hero.en.subtitle}</p>
+          <div class="actions">
+            <a class="btn btn-primary" href={hero.en.ctaPrimary.href}>{hero.en.ctaPrimary.label}</a>
+            <a class="btn btn-secondary" href={hero.en.ctaSecondary.href}>{hero.en.ctaSecondary.label}</a>
+          </div>
+        </article>
+        <article class="panel">
+          <p class="eyebrow">Operational impact</p>
+          <div class="metric-grid">
+            {stats.en.map((item) => (
+              <div class="metric">
+                <strong>{item.value}</strong>
+                <span>{item.label}</span>
+              </div>
+            ))}
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container">
+      <p class="eyebrow">Core services</p>
+      <h2>End-to-end solutions for industrial, commercial and municipal operations.</h2>
+      <div class="card-grid" style="margin-top:1rem;">
+        {services.en.map((service) => (
+          <article class="card">
+            <h3>{service.title}</h3>
+            <p>{service.body}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section container">
+      <p class="eyebrow">Facilities</p>
+      <h2>Active footprint across Puerto Rico</h2>
+      <div class="facility-grid" style="margin-top:1rem;">
+        {facilities.en.map((facility) => (
+          <article class="card">
+            <h3>{facility.name}</h3>
+            <p>{facility.info}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section container">
+      <p class="eyebrow">Insights</p>
+      <h2>Recent publications</h2>
+      <div class="blog-grid" style="margin-top:1rem;">
+        {posts.map((post) => (
+          <article class="post">
+            <p class="date">{post.date}</p>
+            <h3>{post.title}</h3>
+            <p>{post.excerptEn}</p>
+            <a href={`/en/blog#${post.slug}`}>Read more</a>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <Footer lang={lang} />
+</SiteLayout>

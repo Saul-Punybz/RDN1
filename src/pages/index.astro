@@ -1,0 +1,86 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { hero, stats, services, facilities, posts } from "../data/content";
+
+const lang = "es" as const;
+---
+
+<SiteLayout
+  lang={lang}
+  title="Reciclaje del Norte | Rediseno Web"
+  description="Sitio renovado de Reciclaje del Norte con enfoque en servicios, impacto y contacto."
+>
+  <Header lang={lang} />
+
+  <main>
+    <section class="hero container">
+      <div class="hero-grid">
+        <article class="panel feature">
+          <p class="eyebrow">{hero.es.eyebrow}</p>
+          <h1>{hero.es.title}</h1>
+          <p>{hero.es.subtitle}</p>
+          <div class="actions">
+            <a class="btn btn-primary" href={hero.es.ctaPrimary.href}>{hero.es.ctaPrimary.label}</a>
+            <a class="btn btn-secondary" href={hero.es.ctaSecondary.href}>{hero.es.ctaSecondary.label}</a>
+          </div>
+        </article>
+        <article class="panel">
+          <p class="eyebrow">Impacto operativo</p>
+          <div class="metric-grid">
+            {stats.es.map((item) => (
+              <div class="metric">
+                <strong>{item.value}</strong>
+                <span>{item.label}</span>
+              </div>
+            ))}
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container">
+      <p class="eyebrow">Servicios principales</p>
+      <h2>Soluciones para industria, comercio y municipios.</h2>
+      <div class="card-grid" style="margin-top:1rem;">
+        {services.es.map((service) => (
+          <article class="card">
+            <h3>{service.title}</h3>
+            <p>{service.body}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section container">
+      <p class="eyebrow">Facilidades</p>
+      <h2>Presencia activa en Puerto Rico</h2>
+      <div class="facility-grid" style="margin-top:1rem;">
+        {facilities.es.map((facility) => (
+          <article class="card">
+            <h3>{facility.name}</h3>
+            <p>{facility.info}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section container">
+      <p class="eyebrow">Contenido</p>
+      <h2>Ultimas publicaciones</h2>
+      <div class="blog-grid" style="margin-top:1rem;">
+        {posts.map((post) => (
+          <article class="post">
+            <p class="date">{post.date}</p>
+            <h3>{post.title}</h3>
+            <p>{post.excerptEs}</p>
+            <a href={`/blog#${post.slug}`}>Leer mas</a>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <Footer lang={lang} />
+</SiteLayout>

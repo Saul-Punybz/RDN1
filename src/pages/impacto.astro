@@ -1,0 +1,41 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { reports } from "../data/content";
+
+const lang = "es" as const;
+---
+
+<SiteLayout lang={lang} title="Impacto | Reciclaje del Norte" description="Indicadores de impacto ambiental 2022 y 2023.">
+  <Header lang={lang} />
+  <main class="container section">
+    <p class="eyebrow">Reportes</p>
+    <h1>Impacto ambiental medible</h1>
+
+    <section class="section" style="padding-top:1.5rem;">
+      <h2>2023</h2>
+      <div class="report-grid" style="margin-top:1rem;">
+        {reports.y2023.map((item) => (
+          <article class="report">
+            <strong>{item.value}</strong>
+            <p>{item.labelEs}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:1.5rem;">
+      <h2>2022</h2>
+      <div class="report-grid" style="margin-top:1rem;">
+        {reports.y2022.map((item) => (
+          <article class="report">
+            <strong>{item.value}</strong>
+            <p>{item.labelEs}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+  <Footer lang={lang} />
+</SiteLayout>

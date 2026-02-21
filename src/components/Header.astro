@@ -1,0 +1,28 @@
+---
+import { nav, type Lang } from "../data/content";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const links = nav[lang];
+const langSwitch =
+  lang === "es"
+    ? { href: "/en", label: "English" }
+    : { href: "/", label: "Espanol" };
+---
+
+<header class="site-header">
+  <div class="container topbar">
+    <a href={lang === "es" ? "/" : "/en"} class="brand">RDN</a>
+    <nav>
+      <ul>
+        {links.map((link) => (
+          <li><a href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <a class="lang" href={langSwitch.href}>{langSwitch.label}</a>
+  </div>
+</header>

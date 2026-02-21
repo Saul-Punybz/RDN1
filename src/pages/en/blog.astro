@@ -1,0 +1,26 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import { posts } from "../../data/content";
+
+const lang = "en" as const;
+---
+
+<SiteLayout lang={lang} title="Blog | Reciclaje del Norte" description="Insights about recycling, compliance, and circular economy.">
+  <Header lang={lang} />
+  <main class="container section">
+    <p class="eyebrow">Blog</p>
+    <h1>Practical insights for better waste decisions</h1>
+    <div class="blog-grid" style="margin-top:1rem;">
+      {posts.map((post) => (
+        <article id={post.slug} class="post">
+          <p class="date">{post.date}</p>
+          <h3>{post.title}</h3>
+          <p>{post.excerptEn}</p>
+        </article>
+      ))}
+    </div>
+  </main>
+  <Footer lang={lang} />
+</SiteLayout>

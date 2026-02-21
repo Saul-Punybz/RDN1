@@ -1,0 +1,40 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { contact } from "../data/content";
+
+const lang = "es" as const;
+---
+
+<SiteLayout lang={lang} title="Contacto | Reciclaje del Norte" description="Solicita cotizaciones y contacto comercial.">
+  <Header lang={lang} />
+  <main class="container section">
+    <p class="eyebrow">Contacto</p>
+    <h1>Solicita informacion o cotizacion</h1>
+
+    <div class="split" style="margin-top:1rem;">
+      <section class="form-shell">
+        <h2>Contacto general</h2>
+        <form name="rdn-contacto" method="POST" data-netlify="true">
+          <input type="hidden" name="form-name" value="rdn-contacto" />
+          <label>Nombre completo<input name="nombre" required /></label>
+          <label>Correo<input name="correo" type="email" required /></label>
+          <label>Telefono<input name="telefono" required /></label>
+          <label>Empresa<input name="empresa" /></label>
+          <label>Mensaje<textarea name="mensaje" required></textarea></label>
+          <button class="btn btn-primary" type="submit">Enviar</button>
+        </form>
+      </section>
+
+      <aside class="form-shell">
+        <h2>Canales directos</h2>
+        <p><strong>Email servicios:</strong> {contact.emailServices}</p>
+        <p><strong>Email RRHH:</strong> {contact.emailHr}</p>
+        <p><strong>Proyectos:</strong> {contact.emailProjects}</p>
+        <p><strong>Telefonos:</strong> {contact.phones.join(" | ")}</p>
+      </aside>
+    </div>
+  </main>
+  <Footer lang={lang} />
+</SiteLayout>
